@@ -129,6 +129,12 @@ holds one and delegates to it.
 **Without looking ahead, guess:** what could possibly distinguish them? You are not expected
 to be right. You're expected to have a hypothesis on record before Week 8 tells you.
 
+I think the main difference between Strategy and State is what the object is trying to accomplish. 
+Strategy allows the object to choose between different ways of performing an action, 
+and on the other hand State represents the object's current condition and determines what it is allowed to do next. 
+I predict that Strategy is selected to change behavior, while State can change automatically as the object moves through different conditions.
 
 **And anything else that's still unclear:**
 
+I'm still a little unclear about how State decides when to transition to another state and whether the state object itself 
+controls that transition or whether the main game object makes that decision.

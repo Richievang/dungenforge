@@ -69,6 +69,6 @@ public class Monster extends Entity {
     @Override
     public String describe() {
         return species + " (" + hp + "/" + maxHp + " HP, ATK " + attackPower
-                + ", " + stateName + ")";
+                + ", " + stateName.label() + ")";
     }
 }
