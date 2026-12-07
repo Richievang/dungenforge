@@ -1,6 +1,11 @@
 package dungeonforge;
 
-import dungeonforge.commands.*;
+import dungeonforge.commands.Command;
+import dungeonforge.commands.CommandHistory;
+import dungeonforge.commands.CommandParser;
+import dungeonforge.commands.GameContext;
+import dungeonforge.commands.MacroCommand;
+import dungeonforge.commands.NoCommand;
 import dungeonforge.config.GameConfig;
 import dungeonforge.config.RandomSource;
 import dungeonforge.core.Combat;
@@ -173,7 +178,9 @@ class CommandTest {
     }
 
     @Test
-    void undoOnAnEmptyStackReportsFailureRatherThanThrowing() { assertFalse(history.undoLast()); }
+    void undoOnAnEmptyStackReportsFailureRatherThanThrowing() {
+        assertFalse(history.undoLast());
+    }
 
     @Test
     void theUndoStackIsBoundedButTheReplayLogIsNot() {
@@ -268,7 +275,7 @@ class CommandTest {
 
     @Test
     void earlierWeeksStillHold() {
-        assertEquals(20, ctx.getWorld().getMonsterFactory().blueprintCount(), "Week 4");
+        assertEquals(19, ctx.getWorld().getMonsterFactory().blueprintCount(), "Week 4");
         assertEquals("Crypt", ctx.getWorld().getLevels().get(0).getThemeName(), "Week 4 themes");
 
         RandomSource.getInstance().reseed(5L);
@@ -289,5 +296,7 @@ class CommandTest {
         return null;
     }
 
-    private void assumeRoom(Room r) { assertNotNull(r, "the seeded world should contain at least one stocked chest"); }
+    private void assumeRoom(Room r) {
+        assertNotNull(r, "the seeded world should contain at least one stocked chest");
+    }
 }

@@ -37,8 +37,6 @@ Suppose behaviour is expressed by subclassing `Monster` — `AggressiveSkeleton`
 words: **what is the actual defect in the subclassing design?** Not "it's more classes" —
 there's a deeper problem that the last row of each table points at.
 
-The deeper problem with the subclassing design: behavior that should be changeable at runtime is tied to the object's class.
-
 
 ## D2 — The coupling experiment · 9 pts
 
@@ -48,24 +46,24 @@ it.
 **Commit your work first**, so `git diff --stat` means something.
 
 **Add a fourth listener.** Something simple — a `StatisticsCollector` that counts events by
-type, or a `DamageMeter` that notices when your HP drops below 25%. Subscribe it in `Main`.
+type, or a `DangerMeter` that notices when your HP drops below 25%. Subscribe it in `Main`.
 
-| Question | Your answer              |
-|---|--------------------------|
-| How many **new** files? | 1                        |
-| Did `Combat.java` change? | No                       |
-| Did `EventBus.java` change? | No                       |
-| Did any existing listener change? | No                       |
-| Which files changed at all? | Added 1 and changed Main |
+| Question | Your answer                |
+|---|----------------------------|
+| How many **new** files? | 1                          |
+| Did `Combat.java` change? | No                         |
+| Did `EventBus.java` change? | No                         |
+| Did any existing listener change? | No                         |
+| Which files changed at all? | 1 new DamageMeter and Main |
 
 **Paste `git diff --stat`:**
 
 ```bash
-docs/retro/strategy-observer-clinic.md             | 25 ++++++++++++++++------
- src/main/java/dungeonforge/Main.java               |  3 +++
- src/main/java/dungeonforge/events/DangerMeter.java | 24 ++++++++++++++++++++-
- 3 files changed, 44 insertions(+), 8 deletions(-)
-
+ > git diff --stat
+ docs/strategy-observer-clinic.md                   | 14 +++++++-------
+ src/main/java/dungeonforge/Main.java               | 12 ++++--------
+ src/main/java/dungeonforge/events/DamageMeter.java | 54 +++++++++++++++++-------------------------------------
+ 3 files changed, 28 insertions(+), 52 deletions(-)
 ```
 
 ### Then the question that matters
@@ -81,10 +79,10 @@ you to edit `Combat` and the bus version does not.
 > A good answer names a specific future feature. A great answer names one from this course's
 > remaining schedule.
 
-The direct-call approach costs you flexibility and makes Combat more tightly coupled to other classes, while the bus allows those classes to communicate without Combat needing to know about each one. For example, 
-suppose someone asks to add a combat log that records every attack and displays a message whenever a monster takes damage. With direct calls, 
-I would have to edit Combat to call the new logging class whenever damage occurs. 
-With the bus, the logging class could subscribe to the appropriate combat event and handle it independently, without changing Combat.
+Not using the EventBus would couple the Combat class to any future class that required knowledge of the Game's combat.
+Doing this via the EventBut, allows us to decouple the Combat class and the Subject from classes requiring GameEvent data.
+In the future we might want to change game state and Combat really shouldn't know about the State of the game, but it would have to if called directly, again tightly coupling classes.
+We'd also have to tie any GUI views to these classes as each item would need to be updated via combat once a GUI gets added, but if we stick to EventBut, the ites can update their own state.
 
 ## D3 — The swap, demonstrated · 5 pts
 
@@ -96,19 +94,18 @@ Forge Golem changes tactics: aggressive -> skittish.
 
 **Paste yours:**
 
-```bash
+```
 -- strategy highlights --
-  Skeletonflees into the darkness
-  Bone PriestmendsWight
-  Wightflees into the darkness
-  Impflees into the darkness
-  Impflees into the darkness
-  Ember Spriteflees into the darkness
-  Impflees into the darkness
-  Hoar Shadecircles, looking for an opening
-  Frost Wightflees into the darkness
-  Hoar Shadeflees into the darkness
-
+  Skeleton changes tactics: aggressive -> skittish
+  Skeleton flees into the dark.
+  Bone Priest mends Wight
+  Wight changes tactics: aggressive -> skittish
+  Wight flees into the dark.
+  Imp changes tactics: ranged -> skittish
+  Imp flees into the dark.
+  Imp changes tactics: ranged -> skittish
+  Imp flees into the dark.
+  Ember Sprite changes tactics: ranged -> skittish
 ```
 
 **Now answer:** at the moment that line was printed, what changed about the `Forge Golem`
@@ -119,6 +116,11 @@ about it one instruction later?
 **Then add a fifth strategy** of your own invention. How many existing files did you have to
 modify, and which?
 
+I had to modify 2 existing files an add 1 new file:
+
+1. MonsterFactory to load my new RedCoatStrategy.
+2. monsters.json to add my strategy to a monster.
+3. I added RedCoatStrategy.java into behaviors.
 
 ## D4 — One honest question · 3 pts
 
@@ -126,15 +128,11 @@ modify, and which?
 pattern have almost identical UML — an interface, several implementations, an object that
 holds one and delegates to it.
 
+I think these will differ by intent. Both will use composition to swap out objects at Runtime, but strategy swaps out a behavior or a decision, while State will swap out the actual state the object is in.
+
 **Without looking ahead, guess:** what could possibly distinguish them? You are not expected
 to be right. You're expected to have a hypothesis on record before Week 8 tells you.
 
-I think the main difference between Strategy and State is what the object is trying to accomplish. 
-Strategy allows the object to choose between different ways of performing an action, 
-and on the other hand State represents the object's current condition and determines what it is allowed to do next. 
-I predict that Strategy is selected to change behavior, while State can change automatically as the object moves through different conditions.
 
 **And anything else that's still unclear:**
 
-I'm still a little unclear about how State decides when to transition to another state and whether the state object itself 
-controls that transition or whether the main game object makes that decision.

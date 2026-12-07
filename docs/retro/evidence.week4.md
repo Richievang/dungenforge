@@ -9,17 +9,16 @@ mvn -q exec:java > before.txt
 grep -rn "new Monster(" src/main/java
 ```
 
-**How many places construct a Monster?** __1__   **Which class?** __GameWorld__
+**How many places construct a Monster?** _1__   **Which class?** _GameWorld.java_
 
 **Look at `before.txt`. List the species that appear on level 1, and on level 3:**
 
-- Level 1: Wight, Crypt Rat, Skeleton
+- Level 1: Bone Priest, Wight, Crypt Rat
 - Level 3: Bone Priest, Wight
 
 **In one sentence: what is the player's experience of descending from level 1 to level 3?**
 
-Experience does not change whatsoever, It is the same monsters throughout all levels which is pretty
-boring. The attack numbers do change though so that is not a problem.
+The experience doesn't change. Its the same Monsters and level pretty much. Only Attack numbers change.
 
 **Open `Room.java`. Whose prose is in the `FLAVORS` array — and what would a forge level
 sound like today?**

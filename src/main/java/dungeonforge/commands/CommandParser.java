@@ -73,6 +73,11 @@ public class CommandParser {
         register("north", (c, a) -> new MoveCommand(c, "north"));
         register("south", (c, a) -> new MoveCommand(c, "south"));
         register("down",  (c, a) -> new MoveCommand(c, "down"));
+
+        // WEEK 9 (PROVIDED) -- the whole wiring cost of two new verbs. Four lines.
+        register("equip", EquipCommand::new);
+        alias("e", "equip");
+        register("enchant", EnchantCommand::new);
         alias("n", "north");
         alias("s", "south");
         alias("d", "down");
@@ -140,7 +145,7 @@ public class CommandParser {
         }));
 
         register("help", (c, a) -> new SimpleCommand("help",
-                () -> c.getBus().message("["+ c.getState().name() +"] you can : "
+                () -> c.getBus().message("[" + c.getState().name() + "] you can: "
                         + String.join(", ", c.allowedVerbs()))));
         alias("?", "help");
 
