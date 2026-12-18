@@ -7,7 +7,7 @@ package dungeonforge.items;
  */
 public class FrostWeapon extends WeaponDecorator {
 
-    private static final int FROST_BONUS = 4;
+    private static final int FROST_BONUS = 3;
 
     public FrostWeapon(Weapon wrapped) { super(wrapped); }
 
