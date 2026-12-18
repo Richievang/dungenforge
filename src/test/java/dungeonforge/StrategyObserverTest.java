@@ -239,7 +239,7 @@ class StrategyObserverTest {
     @Test
     void earlierWeeksStillHold() {
         MonsterFactory factory = new MonsterFactory();
-        assertEquals(20, factory.blueprintCount(), "Week 4's data loading");
+        assertEquals(19, factory.blueprintCount(), "Week 4's data loading");
 
         RandomSource.getInstance().reseed(99L);
         int first = factory.create("skeleton", 3).getMaxHp();

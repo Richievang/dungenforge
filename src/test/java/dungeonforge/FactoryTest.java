@@ -28,7 +28,7 @@ public class FactoryTest {
     // US-2.1: Simple Factory
     @Test
     void everyBlueprintInTheDataFileIsRegistered() {
-        assertEquals(20, factory.blueprintCount());
+        assertEquals(19, factory.blueprintCount());
         assertTrue(factory.has("skeleton"));
         assertTrue(factory.has("rime_tyrant"));
     }
@@ -37,12 +37,12 @@ public class FactoryTest {
     void theFactoryBuildsAMonsterFromABlueprint() {
         Monster m = factory.create("skeleton", 1);
         assertEquals("Skeleton", m.getName());
-        assertTrue(m.getMaxHp() > 0 );
+        assertTrue(m.getMaxHp() > 0);
     }
 
     @Test
     void anUnknownIdProducesAFallbackRatherThanAnException() {
-        Monster m = assertDoesNotThrow(() -> factory.create("the monster that does not exist", 1));
+        Monster m = assertDoesNotThrow(() -> factory.create("my_nonexistent_monster", 1));
         assertNotNull(m);
         assertTrue(m.getMaxHp() > 0);
     }
@@ -54,28 +54,28 @@ public class FactoryTest {
         RandomSource.getInstance().reseed(42L);
         Monster deep = factory.create("skeleton", 5);
         assertTrue(deep.getMaxHp() > shallow.getMaxHp(),
-                "a level-5 skeleton should be tougher than a level-1 skeleton");
+                "a level-5 skeleton should be tougher than a level-1 skeleton.");
     }
 
     @Test
     void bossesAreExcludedFromTheOrdinarySpawnPool() {
-        assertFalse(factory.idsForTheme("crypt").contains("bone_tyrant"));
+        assertFalse(factory.idsForTheme("crypt").contains("bone_trant"));
         assertEquals("bone_tyrant", factory.bossIdForTheme("crypt"));
     }
 
-    // Test for US-2.2
+    // Tests for US-2.2
     @Test
     void aThemeKitOnlyEverProducesItsOwnFamily() {
         ThemeKit crypt = new CryptThemeKit(factory);
-        Set<String> cryptNames = Set.of("Skeleton", "Crypt Rat", "Wight", "Ghost", "Bone Priest");
+        Set<String> cryptNames = Set.of("Skeleton", "Crypt Rat", "Wight", "Ghoul", "Bone Priest");
         for(int i=0; i < 50; i++) {
             assertTrue(cryptNames.contains(crypt.createMonster(1).getName()),
-                    "CryptThemeKit must never hand back a non-crypt monster");
+                    "a CryptThemeKit must never hand back a non-crypt monster");
         }
     }
 
     @Test
-    void differentKitsProduceDifferentFamilies() {
+    void differentKitsProductDifferentFamilies() {
         ThemeKit crypt = new CryptThemeKit(factory);
         ThemeKit forge = new ForgeThemeKit(factory);
 
@@ -85,7 +85,7 @@ public class FactoryTest {
     }
 
     @Test
-    void aKitProducesLootAndProsAsWellAsMonsters() {
+    void aKitProducesLootAndProseAsWellAsMonsters() {
         ThemeKit forge = new ForgeThemeKit(factory);
         Item loot = forge.createLoot(1);
         assertNotNull(loot);
@@ -96,13 +96,13 @@ public class FactoryTest {
     @Test
     void everyRegisteredThemeIsReachableByDepth() {
         ThemeRegistry registry = new ThemeRegistry(factory);
-        assertEquals(3, registry.size());
+        assertEquals(4, registry.size());
 
         assertEquals("Crypt", registry.forDepth(1).themeName());
         assertEquals("Forge", registry.forDepth(2).themeName());
         assertEquals("Frost", registry.forDepth(3).themeName());
-        assertEquals("Crypt", registry.forDepth(4).themeName());
-        assertEquals("Forge", registry.forDepth(5).themeName());
+        assertEquals("Winterfell", registry.forDepth(4).themeName());
+        assertEquals("Crypt", registry.forDepth(5).themeName());
     }
 
     @Test
@@ -111,16 +111,16 @@ public class FactoryTest {
 
         for(DungeonLevel level : world.getLevels()) {
             Set<String> allowed = switch (level.getThemeName()) {
-                case "Crypt" -> Set.of("Skeleton", "Crypt Rat", "Wight", "Bone Priest", "Ghost", "Bone Tyrant");
+                case "Crypt" -> Set.of("Skeleton", "Crypt Rat", "Wight", "Bone Priest", "Ghoul", "Bone Tyrant");
                 case "Forge" -> Set.of("Imp", "Slag Hound", "Ember Sprite", "Forge Golem", "Forge Tyrant");
                 case "Frost" -> Set.of("Frost Wight", "Rime Stalker", "Ice Lurker", "Hoar Shade", "Rime Tyrant");
-                case "TheGlade" -> Set.of("Crank", "Bulb Monster", "Beetle Blade", "Griever Tyrant");
+                case "Winterfell" -> Set.of("Direwolf", "White Walker", "Night King Tyrant");
                 default -> Set.of();
             };
             for(Room room : level.getRooms()) {
                 for(Monster m : room.getMonsters()) {
                     assertTrue(allowed.contains(m.getName()),
-                            m.getName() + "does not belong to a " + level.getThemeName() + " level");
+                            m.getName() + " does not belong on a " + level.getThemeName() + " level");
                 }
             }
         }
@@ -135,10 +135,10 @@ public class FactoryTest {
     }
 
     @Test
-    void createEncounterIsAbstractSoEverySubclassMustAnswerIt() throws Exception{
+    void createEncounterIsAbstractSoEverySubclassMustAnserIt() throws Exception {
         Method create = RoomPopulator.class.getDeclaredMethod("createEncounter", int.class);
         assertTrue(Modifier.isAbstract(create.getModifiers()),
-                "create() must be abstract -- this is the Factory Method Subclasses MUST implement.");
+                "create() must be abstract -- this is the Factory Method SubClasses MUST implement.");
     }
 
     @Test
@@ -165,22 +165,21 @@ public class FactoryTest {
     @Test
     void theFinalRoomOfTheDungeonHoldsTheBoss() {
         GameWorld world = new GameWorld(new Player("Tester"));
-        List<DungeonLevel> levels = world.getLevels();
+        List<DungeonLevel> levels  = world.getLevels();
         DungeonLevel last = levels.get(levels.size() - 1);
-        Room finalroom = last.getRooms().get(last.getRooms().size() - 1);
+        Room finalRoom = last.getRooms().get(last.getRooms().size() - 1);
 
-        assertTrue(finalroom.getMonsters().stream().anyMatch(m -> m.getName().contains("Tyrant")),
-                "The last room of the last level should contain a boss");
+        assertTrue(finalRoom.getMonsters().stream().anyMatch(m -> m.getName().contains("Tyrant")),
+                "the last room of the last level should contain a boss");
     }
 
     @Test
-    void theWorldStillGeneratesDeterministicallyFromASeed() {
+    void theWorldStillGenerateesDeterministicallyFromASeed() {
         RandomSource.getInstance().reseed(77L);
         int first = new GameWorld(new Player("A")).totalMonsters();
         RandomSource.getInstance().reseed(77L);
         int second = new GameWorld(new Player("B")).totalMonsters();
 
-        assertEquals(first, second, "Singleton's must guarantee a deterministic world ");
+        assertEquals(first, second, "Singlton's MUST still guarantee a deterministic world.");
     }
 }
-

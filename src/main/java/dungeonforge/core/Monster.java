@@ -51,18 +51,20 @@ public class Monster extends Entity {
     public void setStrategy(CombatStrategy strategy) { this.strategy = strategy; }
 
     public MonsterState getState()          { return stateName; }
-    public void setState(MonsterState newState) {
-        if (newState == null) {
-            throw new IllegalArgumentException("Monster state cannot be null");
-        }
 
-        if (this.stateName == newState) {
-            return;
-        }
-
-        this.stateName = newState;
-        this.stateName.onEnter(this);
+    public void setState(MonsterState next) {
+        if (next == null || next == this.stateName) return;
+        this.stateName = next;
+        next.onEnter(this);
     }
+
+    /**
+    * Only TurnSnapshot should call this. Anything else is a transition and belongs above.
+    */
+    public void restoreState(MonsterState previous) {
+        if (previous != null) this.stateName = previous;
+    }
+
     /** How close to death, as a fraction. Strategies read this to decide whether to run. */
     public double hpFraction() { return maxHp == 0 ? 0 : (double) hp / maxHp; }
 

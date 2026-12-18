@@ -1,9 +1,9 @@
 {
   "skeleton":     { "name": "Skeleton",      "hp": 14, "attack": 4, "xp": 6,  "theme": "crypt", "strategy": "aggressive" },
   "crypt_rat":    { "name": "Crypt Rat",     "hp": 9,  "attack": 3, "xp": 4,  "theme": "crypt", "strategy": "skittish" },
-  "wight":        { "name": "Wight",         "hp": 18, "attack": 5, "xp": 10, "theme": "crypt", "strategy": "aggressive" },
-  "bone_priest":  { "name": "Bone Priest",   "hp": 16, "attack": 4, "xp": 12, "theme": "crypt", "strategy": "healer" },
-  "ghosts":       { "name": "Ghost",         "hp": 18, "attack": 2, "xp": 12, "theme": "crypt", "strategy": "ranged" },
+  "wight":        { "name": "Wight",         "hp": 18, "attack": 5, "xp": 10, "theme": "crypt", "strategy": "redcoat" },
+  "bone_priest":  { "name": "Bone Priest",   "hp": 50, "attack": 4, "xp": 12, "theme": "crypt", "strategy": "healer" },
+  "ghouls":       { "name": "Ghoul",         "hp": 18, "attack": 2, "xp": 12, "theme": "crypt", "strategy": "ranged" },
   "bone_tyrant":  { "name": "Bone Tyrant",   "hp": 42, "attack": 9, "xp": 45, "theme": "crypt", "boss": true, "strategy": "aggressive" },
 
   "imp":          { "name": "Imp",           "hp": 10, "attack": 5, "xp": 7,  "theme": "forge", "strategy": "ranged" },
@@ -18,9 +18,7 @@
   "hoar_shade":   { "name": "Hoar Shade",    "hp": 12, "attack": 7, "xp": 14, "theme": "frost", "strategy": "ranged" },
   "rime_tyrant":  { "name": "Rime Tyrant",   "hp": 50, "attack": 11, "xp": 52, "theme": "frost", "boss": true, "strategy": "aggressive" },
 
-  "crank":        { "name": "Crank",         "hp": 19, "attack": 6, "xp": 12, "theme": "theglade", "strategy": "aggressive" },
-  "bulb_monster": { "name": "Bulb Monster",  "hp": 21, "attack": 5, "xp": 11, "theme": "theglade", "strategy": "aggressive" },
-  "beetle_blade": { "name": "Beetle Blade",  "hp": 12, "attack": 7, "xp": 14, "theme": "theglade", "strategy": "ranged" },
-  "griever":      { "name": "Griever Tyrant",  "hp": 50, "attack": 11, "xp": 52, "theme": "theglade", "boss": true, "strategy": "aggressive" }
+  "direwolf":     { "name": "Direwolf",    "hp": 25, "attack": 6, "xp": 12, "theme": "winterfell", "strategy": "skittish" },
+  "white_walkers":{ "name": "White Walker",  "hp": 18, "attack": 7, "xp": 14, "theme": "winterfell", "strategy": "ranged" },
+  "night_king":   { "name": "Night King Tyrant",   "hp": 55, "attack": 13, "xp": 54, "theme": "winterfell", "boss": true, "strategy": "aggressive" }
 }
-

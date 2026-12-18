@@ -1,9 +1,7 @@
 package dungeonforge.core;
 
 import dungeonforge.behavior.Action;
-import dungeonforge.behavior.AggressiveStrategy;
 import dungeonforge.behavior.CombatStrategy;
-import dungeonforge.behavior.SkittishStrategy;
 import dungeonforge.config.GameConfig;
 import dungeonforge.events.EventBus;
 import dungeonforge.events.EventType;
@@ -18,13 +16,9 @@ import java.util.List;
  * WEEK 5 -- strategies decide HOW a monster fights.
  * WEEK 7 -- one round at a time, because a human is typing.
  *
- * WEEK 8 -- Monster lifecycle behavior is now delegated
- * to MonsterState implementations.
- *
- * Combat uses polymorphism for state-dependent behavior:
- * - canAct() determines whether a monster can act.
- * - next() determines state transitions.
- * - damageMultiplier() determines attack strength.
+ * WEEK 8 -- the lifecycle that used to be a String field plus conditionals in three places is
+ * now a MonsterState object. The TODOs that described that old design have been removed: they
+ * outlived the code they were about, which is its own small lesson.
  */
 public class Combat {
 
@@ -40,22 +34,18 @@ public class Combat {
             MonsterState before = m.getState();
             CombatStrategy tacticsBefore = m.getStrategy();
 
-            m.setState(before.next(m , player));
+            m.setState(before.next(m, player));
 
             if (m.getStrategy() != tacticsBefore) {
                 bus.publish(GameEvent.of(EventType.STRATEGY_CHANGED,
-                        "name", m.getName(),
-                        "from", tacticsBefore,
-                        "to", m.getStrategy().name()));
+                        "name", m.getName(), "from", tacticsBefore.name(), "to", m.getStrategy().name()));
             }
-
             if (m.getState() != before) {
-                bus.publish(GameEvent.of(EventType.MONSTER_STATE_CHANGED,
-                        "name", m.getName(),
+                bus.publish(GameEvent.of(EventType.MONSTER_SATE_CHANGED,
+                        "name" , m.getName(),
                         "from", before.label(),
                         "to", m.getState().label()));
             }
-
             if (!player.isAlive()) break;
         }
         if (!player.isAlive()) {
@@ -65,7 +55,7 @@ public class Combat {
         }
     }
 
-    /** TODO(week 8): PLACE 2 OF 3 -- "may this monster act?", as a conditional. */
+    /** Whether a monster may act is the STATE's answer, not a conditional here. */
     private void monsterActs(Monster m, Player player, Room room) {
         if (!m.getState().canAct()) return;
         if (m.getStrategy() == null) return;
@@ -101,7 +91,7 @@ public class Combat {
         }
     }
 
-    /** TODO(week 8): PLACE 3 OF 3 -- "is it enraged?", as another conditional. */
+    /** Damage scaling is the STATE's answer too. No state name appears in this class. */
     private int damageFrom(Monster m) {
         return Math.max(1, (int)Math.round(m.getAttackPower() * m.getState().damageMultiplier()));
     }
@@ -111,6 +101,15 @@ public class Combat {
         target.takeDamage(damage);
         bus.publish(GameEvent.of(EventType.DAMAGE_DEALT,
                 "target", target.getName(), "amount", damage));
+
+        // WEEK 9 (PROVIDED) -- ONE line, and it covers every enchantment that will ever exist,
+        // because Combat never learns their names. It asks the player; the player asks the
+        // weapon; the weapon asks whatever it wraps. Nothing here changes in Part C.
+        int drained = player.lifesteal();
+        if (drained > 0) {
+            player.heal(drained);
+            bus.publish(GameEvent.of(EventType.PLAYER_HEALED, "amount", drained));
+        }
 
         if (!target.isAlive()) {
             target.setState(new DeadState());
